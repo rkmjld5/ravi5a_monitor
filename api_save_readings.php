@@ -195,12 +195,30 @@ if (
 // 9. READ DEVICE MODE
 // -------------------------------------------------------
 
-$mode = strtoupper(
-    trim((string)($data["mode"] ?? "SIMULATION"))
-);
 
-if (!in_array($mode, ["SIMULATION", "REAL"], true)) {
-    $mode = "SIMULATION";
+
+if (!isset($data["mode"]) || !is_string($data["mode"])) {
+
+    http_response_code(400);
+
+    ravi3_response(
+        false,
+        "Device mode is missing. Send REAL or SIMULATION."
+    );
+
+}
+
+$mode = strtoupper(trim($data["mode"]));
+
+if (!in_array($mode, ["REAL", "SIMULATION"], true)) {
+
+    http_response_code(400);
+
+    ravi3_response(
+        false,
+        "Invalid device mode. Only REAL or SIMULATION is accepted."
+    );
+
 }
 
 
